@@ -186,6 +186,7 @@ footer p { max-width: none }
 .dust { display: flex; gap: 7px; height: 56px; margin-top: 48px; opacity: .5 }
 .dust * { width: 2px; background: var(--ink) }
 .dust b { width: 9px }
+.dust :nth-child(6) { margin-left: 28px } /* gap between the two numbers */
 
 /* Secret page: inside the tesseract */
 #tesseract { position: relative; overflow: hidden; color: #f1efd0; background: radial-gradient(#1d120bee 15%, #1d120b00 70%), repeating-conic-gradient(#1d120b 0 2deg, #c9803a 2.4deg, #1d120b 2.8deg 4deg) }
