@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- © 2026 Sanket Motagi. Designed and written for my own portfolio. Please don’t republish it as your own. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanket Motagi</title>
+  <meta name="description" content="Sanket Motagi, Mathematics & Computing student working on spacecraft control, numerical simulation and physics-informed neural networks.">
+  <meta name="author" content="Sanket Motagi">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%230e2529' stroke='%23e8602c' stroke-width='3'/><path d='M0 18h32' stroke='%23e8602c' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Runs first so the page never flashes the wrong theme
+    document.documentElement.dataset.theme =
+      localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#upcoming">Upcoming</a>
+  <a href="#education">Education</a>
+  <a href="#projects">Projects</a>
+  <a href="#awards">Awards</a>
+  <a href="#contact">Contact</a>
+  <button id="theme" aria-label="Switch between light and dark mode"></button>
+</nav>
+
+<canvas id="blackhole" aria-hidden="true"></canvas>
+
+<!-- Each <section> is its own page. Only the one named in the address bar (like #about) is shown. -->
+<header>
+  <h1>Sanket Motagi</h1>
+  <p>I study mathematics and computing, and I’m about to start working on how satellites know which way they’re pointing.</p>
+  <p class="links"><a href="#projects">See projects</a> <a href="Sanket_s_CV.pdf">Read my CV</a></p>
+</header>
+
+<main>
+
+<section id="about">
+  <h2>About <small>Humour setting: <span id="level">75</span>%</small></h2>
+  <div class="two">
+    <div>
+    <p class="lead">I’m in my final year at Mahindra University, Hyderabad. I like problems where the physics is known but the answer isn’t easy to get: diffusion, chaotic motion, orbits. I work on them with numerical methods, optimization and neural networks that have to obey the equations.</p>
+    <dl>
+      <dt>Languages</dt>
+      <dd>Python, C, C++, MATLAB, SQL, R, LaTeX</dd>
+      <dt>Libraries</dt>
+      <dd>PyTorch, NumPy, SciPy, Pandas, Scikit-learn, Streamlit, Matplotlib</dd>
+      <dt>Tools</dt>
+      <dd>Linux, Git, VS Code, PyCharm, RStudio, Overleaf</dd>
+      <dt>Mathematics</dt>
+      <dd>Linear algebra, differential equations, optimization, probability and stochastic processes, numerical integration, real analysis</dd>
+      <dt>Computing</dt>
+      <dd>Data structures and algorithms, operating systems, databases, networks, high-performance computing, theory of computation</dd>
+    </dl>
+    </div>
+
+    <figure class="tars">
+      <p id="joke" aria-live="polite">I have a light that blinks when I’m joking.</p>
+      <svg viewBox="0 0 124 190" aria-hidden="true">
+        <rect class="leg" x="2" y="10" width="28" height="170"/>
+        <rect x="32" y="10" width="28" height="170"/>
+        <rect x="62" y="10" width="28" height="170"/>
+        <rect class="leg" x="92" y="10" width="28" height="170"/>
+        <path d="M2 62H120M2 118H120"/>
+        <rect class="screen" x="37" y="24" width="48" height="26"/>
+        <circle class="light" cx="78" cy="37" r="4"/>
+      </svg>
+      <label for="humour">Adjust humour</label>
+      <input type="range" id="humour" min="0" max="100" step="5" value="75">
+    </figure>
+  </div>
+</section>
+
+<section id="upcoming">
+  <div class="two">
+    <div>
+      <h2>Upcoming <small>Next launch: January 2027</small></h2>
+      <p class="lead">I’m joining TakeMe2Space in Hyderabad as a Control Systems &amp; Neural Networks Intern.</p>
+      <p>It’s a six-month role on satellite flight software. I’ll work on attitude determination, orbit dynamics and star tracker algorithms, using reinforcement learning, physics-informed neural networks and real-time optimization within tight hardware limits.</p>
+    </div>
+    <figure class="swap" tabindex="0">
+      <svg class="endurance" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g>
+          <circle class="tube" r="78"/>
+          <circle class="modules" r="78" pathLength="12"/>
+          <path d="M-78 0H78M0-78V78"/>
+          <rect x="-20" y="-12" width="40" height="24" rx="4"/>
+        </g>
+        <path class="ranger" d="M0-24 7-14 11 4 19 15 12 21H-12L-19 15-11 4-7-14Z"/>
+      </svg>
+      <figcaption><span>That docking looks impossible.</span><span>No. It’s necessary.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education and volunteering <small>Plan A, going well so far</small></h2>
+
+  <article>
+    <time>2023 – 2027</time>
+    <div>
+      <h3>Mahindra University</h3>
+      <p>B.Tech, Mathematics &amp; Computing. CGPA 8.05</p>
+    </div>
+  </article>
+
+  <article>
+    <time>2021 – 2023</time>
+    <div>
+      <h3>FIITJEE Junior College</h3>
+      <p>12th grade, science and mathematics. 94.1%</p>
+    </div>
+  </article>
+
+  <article>
+    <time>2020 – 2021</time>
+    <div>
+      <h3>Vidyanjali High School</h3>
+      <p>10th grade. 91.6%</p>
+    </div>
+  </article>
+
+  <article>
+    <time>Mar – Jun 2024</time>
+    <div>
+      <h3>Street Cause</h3>
+      <p>Fundraising volunteer. Ran outreach and kept donors up to date on where their support went.</p>
+    </div>
+  </article>
+
+  <div class="farm" aria-hidden="true">
+    <svg class="drone" viewBox="0 0 132 32"><path d="M0 10 60 4 66 0 72 4 132 10 72 12 70 25 82 30H50L62 25 60 12Z"/></svg>
+    <svg class="corn">
+      <pattern id="stalk" width="46" height="150" patternUnits="userSpaceOnUse">
+        <path d="M23 150V22M23 24 17 6M23 24V2M23 24 29 6M23 130Q8 96 0 104M23 112Q38 78 46 88M23 88Q10 56 1 66M23 72Q36 42 45 54M23 52Q14 32 6 38"/>
+      </pattern>
+      <rect width="100%" height="150" fill="url(#stalk)"/>
+    </svg>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects <small>Pull one off the shelf</small></h2>
+
+  <!-- Each <details> is a project. To add one, copy a block. "open" marks the one shown first in its row.
+       The blank books between them are Morse code: <i> is thin (dot), <b> is thick (dash). They spell SANKET. -->
+  <svg class="lander" viewBox="0 0 100 80" aria-hidden="true">
+    <path class="legs" d="M30 48 10 76M70 48 90 76M42 52 36 76M58 52 64 76M4 77H16M84 77H96M31 77H41M59 77H69M50 14V3"/>
+    <path d="M36 14H64L72 24V36L64 42H36L28 36V24ZM26 44H74V56H26Z"/>
+  </svg>
+  <div class="shelf">
+    <div class="row">
+      <span class="code"><i></i><i></i><i></i></span>
+      <details name="top" open>
+        <summary>Chaotic trajectories</summary>
+        <h3>Chaotic trajectory planning for autonomous surveillance</h3>
+        <p class="meta">Python, dynamical systems. Jun 2026 – present</p>
+        <p>A patrol robot that moves predictably is easy to avoid. This research uses chaotic systems to generate 2D paths that cover an area safely but are hard to anticipate, then measures their coverage, stability and efficiency.</p>
+      </details>
+
+      <span class="code"><i></i><b></b></span>
+      <details name="top">
+        <summary>Poisson denoising</summary>
+        <h3>Second-order diffusion for Poisson image denoising</h3>
+        <p class="meta">PyTorch, PDEs. 2026</p>
+        <p>Low-light and medical images carry noise that grows with brightness. This extends a trainable diffusion model with a velocity term, so it behaves like a damped wave. The best version reaches a PSNR of 27.88 at peak 40, against 28.50 for the published first-order reference.</p>
+        <a href="https://github.com/Sanku-ctrl/SecondOrder-Poisson-Denoising">View on GitHub</a>
+      </details>
+
+      <span class="code"><b></b><i></i></span>
+      <details name="top">
+        <summary>Nanoparticle diffusion</summary>
+        <h3>Nanoparticles spreading from tumour to healthy tissue</h3>
+        <p class="meta">PyTorch, PINNs. 2026</p>
+        <p>Models three hours of gold nanoparticle diffusion without a mesh. Diffusion drops tenfold at the tumour wall, which a single network can’t learn, so two networks are trained together and matched at the boundary.</p>
+        <a href="https://github.com/Sanku-ctrl/PINN_multiregion">View on GitHub</a>
+      </details>
+
+      <details name="top">
+        <summary>Differential physics</summary>
+        <h3>Learning differential physics: neural networks vs finite differences</h3>
+        <p class="meta">PyTorch, numerical methods. Mar 2026</p>
+        <p>Solves the 1D heat equation twice: with a classical finite difference solver, and with a neural network trained only on the physics. The network lands within 0.5% of the exact solution.</p>
+        <a href="https://github.com/Sanku-ctrl/learning-differential-physics">View on GitHub</a>
+      </details>
+    </div>
+    <div class="row">
+      <span class="code"><b></b><i></i><b></b></span>
+      <details name="bottom">
+        <summary>SpatialLinkageCam</summary>
+        <h3>SpatialLinkageCam</h3>
+        <p class="meta">C++, spatial kinematics. Feb – Jun 2026</p>
+        <p>A computational framework that takes a path in 3D and works out a cam and linkage mechanism that can trace it, using rigid body geometry and optimization.</p>
+      </details>
+
+      <span class="code"><i></i></span>
+      <details name="bottom" open>
+        <summary>Music recommender</summary>
+        <h3>Hybrid music recommendation</h3>
+        <p class="meta">Python, Scikit-learn, SQL. Feb 2026</p>
+        <p>Suggests songs from a set of 2,000 Spotify tracks by combining K-Means clusters, regression and similarity between audio features.</p>
+        <a href="https://github.com/Sanku-ctrl/music-recommendation-ml">View on GitHub</a>
+      </details>
+
+      <span class="code"><b></b></span>
+      <details name="bottom">
+        <summary>Huffman compression</summary>
+        <h3>Huffman file compression</h3>
+        <p class="meta">C, Python. 2025</p>
+        <p>A lossless file compressor written from scratch in C, with its own min-heap, tree and bit-level reading and writing. Works from the command line or from Python.</p>
+        <a href="https://github.com/Sanku-ctrl/Huffman-compression-project">View on GitHub</a>
+      </details>
+
+      <details name="bottom">
+        <summary>ACM chapter site</summary>
+        <h3>ACM student chapter website</h3>
+        <p class="meta">HTML, CSS, JavaScript. 2026</p>
+        <p>A redesigned site for the ACM Student Chapter at Mahindra University, with pages for its events, team and mission.</p>
+        <a href="https://github.com/Sanku-ctrl/mu-acm">View on GitHub</a>
+      </details>
+    </div>
+  </div>
+  <details class="morse">
+    <summary>··· ·– –· –·– · –</summary>
+    <p>You found it. It spells SANKET, which also means “signal” in Hindi. The thin and thick blank books say the same thing.</p>
+  </details>
+
+  <p>Course reports on algebra, cryptography, optimization and more are in my <a href="https://github.com/Sanku-ctrl/Academia-Stack">academic archive</a>.</p>
+</section>
+
+<section id="awards">
+  <h2>Awards and certificates <small>Signals worth sending home</small></h2>
+
+  <article>
+    <time>2025</time>
+    <div>
+      <h3>Best Project, CAM Symposium</h3>
+      <p>For a team project on functional analysis in economics, finance and machine learning. <a href="https://github.com/Sanku-ctrl/Functional-Analysis">Read the report</a></p>
+    </div>
+  </article>
+
+  <article>
+    <time>Oct 2024</time>
+    <div>
+      <h3>Introduction to Quantum Computing</h3>
+      <p>NPTEL, Swayam. Quantum algorithms and Qiskit.</p>
+    </div>
+  </article>
+
+  <article>
+    <time>Aug 2024</time>
+    <div>
+      <h3>IoT with Humanoid Robotics</h3>
+      <p>Tinkerers’ Lab, IIT Hyderabad. Sensors, data collection and interactive systems.</p>
+    </div>
+  </article>
+
+  <figure class="wave swap" tabindex="0">
+    <figcaption><span>Nice mountains.</span><span>Those aren’t mountains.</span></figcaption>
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 104C130 100 190 62 270 58 330 55 350 34 430 30 500 27 530 44 610 38 690 31 730 12 810 14 890 16 910 40 990 42 1080 45 1110 72 1200 78 1290 84 1350 102 1440 104V120H0Z"/>
+    </svg>
+  </figure>
+</section>
+
+<section id="contact">
+  <div class="two">
+    <div>
+      <h2>Contact <small>Replies take less than 23 years</small></h2>
+      <p class="lead"><a href="mailto:sanketmotagi05@gmail.com">sanketmotagi05@gmail.com</a></p>
+      <p class="links">
+        <a href="tel:+918712277857">+91 87122 77857</a>
+        <a href="https://github.com/Sanku-ctrl">GitHub</a>
+        <a href="https://www.linkedin.com/in/sanket-motagi-566394300/">LinkedIn</a>
+        <a href="Sanket_s_CV.pdf">CV</a>
+      </p>
+      <!-- Binary, thick = 1 and thin = 0: 10001 1001110, or 17 78. Hyderabad is at 17°N 78°E. -->
+      <p class="dust" aria-hidden="true"><b></b><i></i><i></i><i></i><b></b> <b></b><i></i><i></i><b></b><b></b><b></b><i></i></p>
+    </div>
+    <figure>
+      <button id="watch" aria-label="A wristwatch showing the time in Hyderabad. Tap for a message.">
+        <svg viewBox="-125 -190 250 380">
+          <path class="strap" d="M-56-190H56L64-90H-64ZM-64 90H64L56 190H-56Z"/>
+          <path class="steel" d="M-72-118H-54L-50-70H-88ZM72-118H54L50-70H88ZM-72 118H-54L-50 70H-88ZM72 118H54L50 70H88Z"/>
+          <rect class="steel" x="104" y="-14" width="18" height="28" rx="4"/>
+          <circle class="steel" r="108"/>
+          <circle class="dial" r="95"/>
+          <circle class="track" r="90"/>
+          <circle class="track" r="83"/>
+          <circle class="minutes" r="86.5" pathLength="60"/>
+          <circle class="hours" r="86.5" pathLength="60"/>
+          <g id="numerals"></g>
+          <text class="name" y="-32">Murph</text>
+          <text class="name small" y="40">Automatic</text>
+          <path id="hour" class="hand" d="M-2 12-3-20Q-10-28-8-37L0-56 8-37Q10-28 3-20L2 12Z"/>
+          <path id="minute" class="hand" d="M-2 14-3-38Q-8-46-6-55L0-82 6-55Q8-46 3-38L2 14Z"/>
+          <g id="twitch"><g id="second">
+            <path class="needle" d="M0 24V-80"/>
+            <path class="eureka" d="M0-22V-67"/>
+            <circle r="5"/>
+          </g></g>
+        </svg>
+      </button>
+      <figcaption id="message">My time, in Hyderabad. Tap the watch.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Secret page: click the black hole on the home page -->
+<section id="tesseract">
+  <i></i><i></i><i></i><i></i>
+  <div>
+    <h2>You’re behind the bookshelf</h2>
+    <p>Most people see a black hole and keep a sensible distance. You clicked on it.</p>
+    <p>They say love is the one thing that crosses time and space. In here, so does <code>position: absolute</code>.</p>
+    <p><a href="#projects">Push a book and get out</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>You’ve been here for <span id="here">0 seconds</span>. On Miller’s planet, where an hour is seven years, that’s <span id="earth">0 hours</span> back on Earth.</p>
+  <p>© 2026 Sanket Motagi</p>
+  <p>in case you haven’t noticed, i LOVE interstellar :)</p>
+</footer>
+
+</body>
+</html>

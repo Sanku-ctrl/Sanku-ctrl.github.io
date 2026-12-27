@@ -1,0 +1,225 @@
+/* © 2026 Sanket Motagi */
+
+/* Light colours. The projects page wears the opposite theme, and book pages are always light */
+[data-theme=light], [data-theme=dark] #projects, [data-theme] .shelf {
+  color-scheme: light;
+  --bg: #dfe0ae;
+  --ink: #0e2529;
+  --accent: #b0370c;
+}
+/* Dark colours */
+[data-theme=dark], [data-theme=light] #projects {
+  color-scheme: dark;
+  --bg: #0e2529;
+  --ink: #e6e5bd;
+  --accent: #ff8552;
+}
+[data-theme], #projects, .shelf {
+  --line: color-mix(in srgb, var(--ink) 25%, transparent);
+  --metal: color-mix(in srgb, var(--ink) 60%, var(--bg));
+}
+
+* { box-sizing: border-box; margin: 0 }
+html { scroll-padding-top: 120px }
+body, #projects { background: var(--bg); color: var(--ink) }
+body { font: 18px/1.55 Jost, Futura, sans-serif; display: flex; flex-direction: column; min-height: 100svh }
+
+h1, h2, h3 { font-weight: 500; line-height: 1.1; text-wrap: balance }
+h1 { font-size: clamp(44px, 8vw, 104px); letter-spacing: -.03em; line-height: 1 }
+h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.02em; margin-bottom: 48px }
+h3 { font-size: 24px }
+h2 small { display: block; font-size: 18px; font-weight: 400; letter-spacing: 0; margin-top: 12px; color: var(--accent) }
+p { max-width: 62ch }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .25em }
+a:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.lead { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.35; margin-bottom: 24px }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px }
+
+/* Navigation */
+nav {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; gap: clamp(12px, 3vw, 32px);
+  min-height: 56px; padding: 0 5vw;
+  background: var(--bg); font-size: 16px;
+}
+nav a { text-decoration: none; padding: 8px 0 }
+nav a:first-child { margin-right: auto }
+nav [aria-current] { color: var(--accent) }
+#theme {
+  position: relative; width: 24px; height: 24px; padding: 0; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 50%;
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+}
+#theme::after { content: ''; position: absolute; inset: -12px } /* larger tap area */
+
+/* The new theme opens outwards from the button */
+::view-transition-old(root) { animation: none }
+::view-transition-new(root) { animation: open .7s ease-in-out }
+@keyframes open { from { clip-path: circle(0 at 95vw 28px) } to { clip-path: circle(150vmax at 95vw 28px) } }
+
+/* Black hole: behind the home page, or in front of everything while travelling */
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; color: var(--ink); accent-color: var(--accent) }
+canvas.travelling { z-index: 2 }
+
+/* Pages: show the section named in the address, or the home page if there is none */
+header { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; min-height: 520px; padding: 0 5vw 5vh }
+header p { max-width: 30em }
+main { display: flex; flex-direction: column }
+section { display: none; padding: clamp(40px, 6vw, 80px) 5vw }
+section:target { display: block; flex: 1; animation: arrive .6s ease-out }
+body:has(section:target) header { display: none }
+body:has(section:target) main { flex: 1 }
+@keyframes arrive { from { opacity: 0; transform: scale(.95) } }
+
+.two { display: grid; grid-template-columns: 1fr auto; gap: 48px 6vw; align-items: center }
+dl { display: grid; grid-template-columns: 140px 1fr; gap: 12px 24px; margin-top: 40px }
+dt { color: var(--accent) }
+article { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 24px 0; border-top: 1px solid var(--line) }
+time { line-height: 26px }
+article p { margin-top: 6px }
+figure { text-align: center }
+svg { display: block; margin: 0 auto }
+
+footer { padding: 24px 5vw; border-top: 1px solid var(--line); font-size: 15px }
+footer p { max-width: none }
+
+/* Captions that change when you hover or tap */
+.swap span:last-child, .swap:is(:hover, :focus) span:first-child { display: none }
+.swap:is(:hover, :focus) span:last-child { display: inline }
+
+/* About: TARS */
+.tars { width: 260px }
+.tars p { min-height: 4.7em; display: grid; place-items: end center }
+.tars svg { width: 150px; margin: 16px auto; fill: var(--metal); overflow: visible }
+.tars path { stroke: var(--bg); stroke-width: 2 }
+.tars .screen { fill: #061316 }
+.tars .light { fill: #ff8552; animation: blink 2s steps(2, jump-none) infinite }
+.tars .leg { transform-box: view-box; transform-origin: 50% 15%; transition: transform .6s }
+.tars:hover .leg { transform: rotate(9deg) }
+.tars label { display: block; font-size: 16px }
+.tars input { width: 180px; accent-color: var(--accent) }
+@keyframes blink { from { opacity: .15 } }
+
+/* Upcoming: a Ranger docking with the Endurance */
+.endurance { width: min(340px, 70vw); margin-bottom: 32px; overflow: visible; fill: var(--ink); stroke: var(--ink); stroke-width: 3 }
+.endurance g { animation: spin 60s linear infinite }
+.endurance circle { fill: none; stroke-width: 6 }
+.endurance .modules { stroke-width: 22; stroke-dasharray: .8 .2 }
+.endurance .ranger { fill: var(--accent); stroke: var(--bg); animation: dock 9s ease-in-out infinite alternate }
+@keyframes dock { 0%, 15% { transform: translate(-112px, 84px) rotate(53deg) } 80%, 100% { transform: none } }
+@keyframes spin { to { rotate: 360deg } }
+
+/* Education: the farm */
+#education { padding-bottom: 0 }
+.farm { position: relative; margin: 0 -5vw 0; padding-top: 70px; overflow: hidden }
+.corn { width: 100%; height: 150px }
+.corn path { fill: none; stroke: var(--metal); stroke-width: 3.5; stroke-linecap: round }
+.drone { position: absolute; top: 12px; width: 110px; fill: var(--ink); animation: fly 26s linear infinite }
+@keyframes fly { from { left: -120px } to { left: 100% } }
+
+/* Projects: Murph's bookshelf, lit the same way in both themes */
+.lander { width: 84px; margin: -80px 6% 0 auto; fill: var(--metal) }
+.lander .legs { stroke: var(--metal); stroke-width: 3 }
+.shelf { border: solid #6e4a2f; border-width: 18px 16px 0 }
+.row {
+  display: flex; align-items: flex-end; gap: 3px; height: 390px; padding: 0 6px;
+  border-bottom: 18px solid #6e4a2f; box-shadow: inset 0 24px 24px #0008;
+  background: repeating-linear-gradient(90deg, #1d120b 0 9px, #3d2413 10px, #c9803a 11px, #3d2413 12px, #1d120b 13px 23px); /* light from behind */
+}
+
+/* Blank books: thin <i>, thick <b> */
+.code { display: flex; align-items: flex-end; gap: 3px; padding: 0 5px }
+.code *, .shelf summary { background-image: linear-gradient(90deg, #0006, #fff2 25%, #0000 60%, #0005) }
+.code i { width: 13px; height: 270px; background-color: #8d8261; border: solid #0003; border-width: 20px 0 }
+.code b { width: 36px; height: 300px; background-color: #6d6a52; border: solid #0003; border-width: 20px 0 }
+
+/* Project books */
+.shelf details {
+  --cover: #7c2d1c;
+  position: relative; flex: 0 0 62px; height: 315px; overflow: hidden;
+  background: #f1efd0; color: var(--ink);
+  transition: flex-grow .5s, transform .3s;
+}
+.shelf details:nth-of-type(2) { --cover: #1f5054; height: 335px }
+.shelf details:nth-of-type(3) { --cover: #4b4a2a; height: 300px }
+.shelf details:nth-of-type(4) { --cover: #8a5a17; height: 325px }
+.shelf details:not([open]):hover { transform: translateY(-6px) rotate(-2deg) }
+.shelf details[open] { flex-grow: 1; height: 360px; padding: 26px 28px 20px 90px }
+.shelf summary {
+  position: absolute; inset: 0 auto 0 0; width: 62px;
+  display: flex; align-items: center; padding: 24px 0;
+  writing-mode: vertical-rl; font-size: 20px; white-space: nowrap; cursor: pointer;
+  background-color: var(--cover); color: #f1efd0; border: double #f1efd088; border-width: 10px 0;
+}
+.shelf summary:focus-visible { outline: 3px solid #ff8552; outline-offset: -4px }
+.shelf p { margin: 12px 0 }
+.meta { color: var(--accent) }
+.morse { margin: 12px 0 32px }
+.morse summary { cursor: pointer; letter-spacing: .3em; width: fit-content; list-style: none }
+
+/* Awards: Miller's planet */
+#awards { padding-bottom: 0 }
+.wave { margin: 0 -5vw; padding-top: 150px; overflow: hidden }
+.wave svg { width: 100%; height: 120px; fill: var(--metal); transform-origin: bottom }
+.wave svg, .wave figcaption { transition: transform 4s ease-in }
+.wave:is(:hover, :focus) svg { transform: scaleY(2.1) }
+.wave:is(:hover, :focus) figcaption { transform: translateY(-130px) }
+
+/* Contact: the Murph watch */
+#watch { font: inherit; padding: 0; border: 0; background: none; cursor: pointer }
+#watch svg { width: 270px }
+.strap { fill: #57392a }
+.steel { fill: #a9aaa3; stroke: #6d6e69; stroke-width: 1.5 }
+.dial { fill: #12120f; stroke: #55564f; stroke-width: 3 }
+.track, .minutes, .hours { fill: none; stroke: #dcc998; stroke-width: .8 }
+.minutes { stroke-width: 7; stroke-dasharray: .1 .9; stroke-dashoffset: .05 }
+.hours { stroke-width: 7; stroke-dasharray: .7 4.3; stroke-dashoffset: .35 }
+#numerals, .name { fill: #dcc998; font-size: 21px; font-weight: 500; text-anchor: middle }
+.name { font-size: 12px }
+.name.small { font-size: 8px }
+.hand { fill: #dcc998; stroke: #8f8f88; stroke-width: 1.5 }
+#second { fill: #b9bab3 }
+.needle { stroke: #b9bab3; stroke-width: 3 }
+.eureka { stroke: #12120f; stroke-width: 1.8; stroke-dasharray: 1 3 1 1 1 1 3 3 1 1 3 1 1 3 1 3 3 1 1 1 3 3 1 1 3 99 } /* EUREKA in Morse, as on the real one */
+
+.dust { display: flex; gap: 7px; height: 56px; margin-top: 48px; opacity: .5 }
+.dust * { width: 2px; background: var(--ink) }
+.dust b { width: 9px }
+
+/* Secret page: inside the tesseract */
+#tesseract { position: relative; overflow: hidden; color: #f1efd0; background: radial-gradient(#1d120bee 15%, #1d120b00 70%), repeating-conic-gradient(#1d120b 0 2deg, #c9803a 2.4deg, #1d120b 2.8deg 4deg) }
+#tesseract div { position: relative; max-width: 560px; margin: 12vh auto; padding: 32px; background: #1d120b }
+#tesseract p { margin-bottom: 16px }
+#tesseract i { position: absolute; inset: 0; border: 3px solid #ff8552; animation: tunnel 12s linear infinite }
+#tesseract i:nth-child(2) { animation-delay: -3s }
+#tesseract i:nth-child(3) { animation-delay: -6s }
+#tesseract i:nth-child(4) { animation-delay: -9s }
+@keyframes tunnel { from { transform: scale(.1); opacity: 0 } to { transform: scale(1.1) } }
+
+/* Smaller screens: books lie flat in a stack */
+@media (max-width: 1150px) {
+  .row { flex-direction: column; align-items: stretch; height: auto; padding: 24px 0 0 }
+  .code { flex-direction: column; align-items: stretch; padding: 0 12% 0 4% }
+  .code *, .shelf summary { background-image: linear-gradient(#fff2, #0000 40%, #0005) }
+  .code i, .code b { width: auto; height: 9px; border-width: 0 20px }
+  .code b { height: 24px }
+  .shelf .row details { flex: none; height: auto; padding: 0 }
+  .shelf .row details[open] { padding: 0 20px 12px }
+  .shelf summary { position: static; width: auto; writing-mode: horizontal-tb; padding: 10px 20px; border-width: 0 10px }
+  .shelf [open] summary { margin: 0 -20px 20px }
+}
+
+/* Phones */
+@media (max-width: 760px) {
+  nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 12px; padding-block: 6px }
+  .two, article, dl { grid-template-columns: 1fr }
+  .two > figure, .two > svg { margin: 0 auto }
+  dd { margin-bottom: 12px }
+  .lander { margin-top: -40px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-new(root) { animation: none !important; transition: none !important }
+  .drone { left: 60% }
+}
